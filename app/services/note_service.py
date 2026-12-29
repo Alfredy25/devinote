@@ -11,9 +11,9 @@ from app.repositories.share_repository import ShareRepository
 class NoteService:
     def __init__(self, db: Session):
         self.db = db
-        self.notes = NoteRepository(self.db)
-        self.labels = LabelRepository(self.db)
-        self.shares = ShareRepository(self.db)
+        self.notes = NoteRepository(db)
+        self.labels = LabelRepository(db)
+        self.shares = ShareRepository(db)
 
     def user_can_read(self, user_id: int, note: Note) -> bool:
         if note.owner_id == user_id:
