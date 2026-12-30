@@ -17,13 +17,13 @@ def get_db() -> Session:
 DBSession = Annotated[Session, Depends(get_db)] # db: Session = Depends(get_db)
 # db: DBSession
 
-def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: DBSession) -> User:
-    credentials_exc = HTTPException(
+credentials_exc = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="No autorizado",
         headers={"WWW-Authenticate": "Bearer"},
-    )
+)
 
+def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: DBSession) -> User:
     try:
         payload = decode_token(token)
         user_id = int(payload.get("sub"))

@@ -31,5 +31,5 @@ class AuthService:
                 detail="Credenciales incorrectas"
             )
 
-        token = create_access_token({"sub": user.id})
+        token = create_access_token({"sub": str(user.id)})
         return token

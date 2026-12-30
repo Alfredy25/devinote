@@ -8,7 +8,7 @@ from app.services.note_service import NoteService
 router = APIRouter(prefix="/notes", tags=["notes"])
 
 
-router.get("/", response_model=list[NoteRead])
+@router.get("/", response_model=list[NoteRead])
 def list_notes(db: DBSession, user: CurrentUser):
     return NoteService(db).list_visible(user.id)
 
