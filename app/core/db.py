@@ -1,17 +1,30 @@
 from typing import Iterator
-
+import os
 from sqlmodel import create_engine, SQLModel, Session
 
 from app.core.config import settings
 
-engine = create_engine(
-    settings.DATABASE_URL,
-    echo=True,
-    connect_args={"check_same_thread": False} if "sqlite" in settings.DATABASE_URL else {}
-)
+raw_url = os.environ["DATABASE_URL"]
+
+url = raw_url
+
+if url.startswith("postgres://"):
+    url = "postgresql+psycopg://" +  url[len("postgres://"):]
+elif url.startswith("postgresql://") and "+psycopg" not in url:
+    url = "postgresql+psycopg://" +  url[len("postgresql://"):]
+
+# engine = create_engine(
+#     settings.DATABASE_URL,
+#     echo=True,
+#     connect_args={"check_same_thread": False} if "sqlite" in settings.DATABASE_URL else {}
+# )
+
+engine = create_engine(url, pool_pre_ping=True)
 
 def init_db() -> None:
-    SQLModel.metadata.create_all(engine)
+    if settings.ENVIRONMENT == "DEV":
+        SQLModel.metadata.create_all(engine)
+
 
 def get_session() -> Iterator[Session]:
     with Session(engine) as session:

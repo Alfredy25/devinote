@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 from starlette import status
 
-from app.api.deps import get_db, DBSession
+from app.api.deps import DBSession
 from app.models.user import UserRead, UserCreate
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService

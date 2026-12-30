@@ -1,4 +1,4 @@
-from sqlmodel import Session, select, delete
+from sqlmodel import Session, select, delete, col
 
 from app.models.share import NoteShare, LabelShare
 
@@ -55,7 +55,7 @@ class ShareRepository:
     def remove_label_share(self, label_id: int, user_id: int) -> None:
         self.db.exec(
             delete(LabelShare).where(
-                LabelShare.note_id == label_id, LabelShare.user_id == user_id)
+                LabelShare.label_id == label_id, LabelShare.user_id == user_id)
         )
 
         self.db.commit()
@@ -77,7 +77,7 @@ class ShareRepository:
             return False
 
         query = select(LabelShare).where(
-            LabelShare.label_id._in(label_ids),
+            col(LabelShare.label_id).in_(label_ids),
             LabelShare.user_id == user_id,
         )
 

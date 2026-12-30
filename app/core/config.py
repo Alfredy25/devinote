@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     JWT_ALG: str = "HS256"
     JWT_EXPIRES_MIN: int = Field(default=60*24, ge=1)
     PROJECT_NAME: str ="Devinote"
+    ENVIRONMENT: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

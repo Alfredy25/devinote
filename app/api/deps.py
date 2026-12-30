@@ -11,10 +11,10 @@ from app.repositories.user_repository import UserRepository
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/token")
 
-def get_db() -> Session:
-    return next(get_session())
+# def get_db() -> Session:
+#     return next(get_session())
 
-DBSession = Annotated[Session, Depends(get_db)] # db: Session = Depends(get_db)
+DBSession = Annotated[Session, Depends(get_session)] # db: Session = Depends(get_db)
 # db: DBSession
 
 credentials_exc = HTTPException(
